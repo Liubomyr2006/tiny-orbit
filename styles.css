@@ -43,6 +43,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .topbar-note { color: #777c8b; display: flex; align-items: center; gap: 9px; }
 .status-dot { height: 6px; width: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(211, 242, 122, .65); }
+.topbar-actions { display: flex; align-items: center; gap: 22px; }
+.language-switch { display: flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 20px; }
+.language-button { border: 0; border-radius: 14px; padding: 5px 8px; background: transparent; color: #777c8b; font-family: var(--mono); font-size: 8px; cursor: pointer; transition: background .2s, color .2s; }
+.language-button.is-active { background: rgba(211, 242, 122, .13); color: var(--accent); }
 .topbar-link { color: #a7aab4; letter-spacing: .02em; text-transform: none; }
 .topbar-link span { color: var(--accent); margin-left: 4px; }
 
@@ -104,6 +108,39 @@ h1 em { color: var(--accent); font-weight: 500; }
 .page-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 17px 0 22px; color: #5f6472; font-size: 7px; }
 .footer-star { color: var(--accent); margin: 0 5px; }
 
+.zodiac-section { padding: 20px 0 60px; }
+.zodiac-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 27px; }
+.zodiac-heading .eyebrow { margin-bottom: 12px; }
+.zodiac-heading h2 { margin: 0; font-family: var(--serif); font-size: clamp(36px, 4vw, 52px); font-weight: 500; line-height: 1.03; letter-spacing: -.05em; }
+.zodiac-intro { max-width: 380px; margin: 0 0 4px; color: #999daa; font-size: 12px; line-height: 1.8; }
+.zodiac-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .34fr); gap: 20px; align-items: stretch; }
+.zodiac-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.zodiac-tile { min-width: 0; min-height: 66px; display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: rgba(20, 24, 36, .5); color: var(--ink); text-align: left; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+.zodiac-tile:hover { transform: translateY(-2px); border-color: rgba(211, 242, 122, .35); }
+.zodiac-tile.is-active { border-color: rgba(211, 242, 122, .62); background: rgba(211, 242, 122, .07); }
+.zodiac-symbol { flex: 0 0 27px; color: var(--accent); font-family: var(--serif); font-size: 23px; text-align: center; }
+.zodiac-tile-copy { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.zodiac-tile-copy strong { overflow: hidden; font-family: var(--serif); font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.zodiac-tile-copy small { color: #858a99; font-size: 8px; white-space: nowrap; }
+.zodiac-arrow { margin-left: auto; color: #6f7482; font-size: 11px; }
+.constellation-card { display: flex; flex-direction: column; min-height: 380px; padding: 17px 19px; border: 1px solid rgba(215, 222, 243, .14); border-radius: 3px; background: radial-gradient(ellipse at 50% 25%, rgba(32, 38, 63, .55), rgba(13, 16, 25, .75) 68%); }
+.constellation-card-top { display: flex; justify-content: space-between; color: #777c8b; font-family: var(--mono); font-size: 8px; letter-spacing: .1em; }
+.constellation-visual { position: relative; display: grid; place-items: center; min-height: 135px; margin: 9px 0; background-image: radial-gradient(1px 1px at 14% 20%, #cbd4f0 60%, transparent), radial-gradient(1px 1px at 84% 17%, #d8d9ef 60%, transparent), radial-gradient(1px 1px at 75% 82%, #b6c4ee 60%, transparent), radial-gradient(1px 1px at 27% 76%, #d5d9ea 60%, transparent), radial-gradient(1px 1px at 52% 12%, #d6deed 60%, transparent); }
+.constellation-visual svg { width: min(100%, 220px); height: 120px; overflow: visible; }
+.constellation-visual line { stroke: rgba(211, 242, 122, .52); stroke-width: .8; }
+.constellation-visual circle { fill: #f0eddd; filter: drop-shadow(0 0 3px rgba(211, 242, 122, .8)); }
+.constellation-visual > span { position: absolute; right: 3px; bottom: 1px; color: rgba(211, 242, 122, .28); font-family: var(--serif); font-size: 42px; }
+.constellation-sign-label { margin: 0 0 4px; color: #858a99; font-family: var(--mono); font-size: 7px; letter-spacing: .12em; }
+.constellation-card h3 { margin: 0 0 13px; font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+.constellation-name-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.constellation-name-row span, .constellation-date, .star-map-label { color: #737889; font-family: var(--mono); font-size: 7px; letter-spacing: .09em; }
+.constellation-name-row strong { color: var(--accent); font-family: var(--serif); font-size: 14px; font-weight: 500; }
+.constellation-fact { margin: 12px 0 10px; color: #9da1ad; font-size: 10px; line-height: 1.7; }
+.constellation-date { margin: auto 0 0; letter-spacing: .03em; }
+.star-map-label { margin: 8px 0 0; font-size: 6px; }
+.zodiac-note { max-width: 920px; display: flex; align-items: flex-start; gap: 9px; margin: 17px 0 0; color: #737889; font-size: 10px; line-height: 1.7; }
+.zodiac-note > span:first-child { color: var(--accent); }
+
 @keyframes revolve { to { transform: rotate(1turn); } }
 .is-paused .orbit-track { animation-play-state: paused; }
 
@@ -112,11 +149,15 @@ h1 em { color: var(--accent); font-weight: 500; }
   .page-shell { padding: 0 4.5%; }
   .main-layout { grid-template-columns: minmax(260px, .8fr) minmax(370px, 1.2fr); gap: 5vw; }
   .space-scene { min-height: 360px; }
+  .zodiac-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, .38fr); gap: 14px; }
+  .zodiac-grid { gap: 7px; }
+  .zodiac-tile { gap: 7px; padding: 9px; }
 }
 @media (max-width: 760px) {
   .page-shell { padding: 0 22px; }
   .topbar { height: 68px; }
   .topbar-note { display: none; }
+  .topbar-actions { gap: 12px; }
   .main-layout { display: flex; flex-direction: column; align-items: stretch; gap: 42px; padding: 48px 0 38px; }
   .intro { max-width: none; }
   h1 { font-size: clamp(52px, 11vw, 72px); }
@@ -126,10 +167,17 @@ h1 em { color: var(--accent); font-weight: 500; }
   .space-scene { min-height: 0; }
   .solar-system { width: min(91%, 560px); }
   .planet-nav { gap: 12px; }
+  .zodiac-section { padding-top: 5px; }
+  .zodiac-heading { align-items: start; flex-direction: column; gap: 13px; }
+  .zodiac-intro { max-width: 500px; }
+  .zodiac-layout { grid-template-columns: 1fr; }
+  .zodiac-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .constellation-card { min-height: 350px; }
 }
 @media (max-width: 430px) {
   .page-shell { padding: 0 17px; }
-  .topbar-link { font-size: 8px; }
+  .topbar-link { display: none; }
+  .language-button { padding: 5px 7px; }
   .main-layout { padding-top: 39px; gap: 34px; }
   .planet-card { padding: 17px 16px 0; }
   .planet-stats { gap: 3px; }
@@ -139,6 +187,11 @@ h1 em { color: var(--accent); font-weight: 500; }
   .planet-nav { column-gap: 11px; row-gap: 9px; }
   .planet-tab { font-size: 8px; }
   .explorer-footer { font-size: 6px; }
+  .zodiac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zodiac-tile { min-height: 62px; gap: 6px; padding: 8px; }
+  .zodiac-tile-copy strong { font-size: 13px; }
+  .zodiac-tile-copy small { font-size: 7px; }
+  .zodiac-heading h2 { font-size: 39px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
