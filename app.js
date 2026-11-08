@@ -55,6 +55,7 @@ const planets = [
   }
 ];
 
+// A few labels contain intentional inline markup (for example, the italic hero word).
 const interfaceText = {
   uk: {
     languageLabel: "Мова інтерфейсу",
@@ -87,6 +88,7 @@ const interfaceText = {
     zodiacNote: "Знаки — це 12 рівних секторів екліптики в тропічній астрології, а сузір’я — реальні ділянки зоряного неба. Через прецесію їхні межі не збігаються; екліптика також проходить через Змієносця. Карта сузір’я схематична.",
     footerLeft: "ДЛЯ ДОПИТЛИВИХ <span class=\"footer-star\">✳</span>",
     footerRight: "НЕ КВАПСЯ. КОСМОС НЕ КВАПИТЬСЯ.",
+    sourcesLabel: "ДЖЕРЕЛА:",
     constellation: "СУЗІР’Я",
     zodiacSign: "ЗНАК ЗОДІАКУ",
     starMap: "СХЕМА СУЗІР’Я · НЕ ТОЧНА КАРТА ЗІР"
@@ -122,12 +124,15 @@ const interfaceText = {
     zodiacNote: "Signs are 12 equal sections of the ecliptic in tropical astrology; constellations are real regions of the sky. Because of precession, they no longer line up, and the ecliptic also crosses Ophiuchus. Constellation sketches are illustrative.",
     footerLeft: "MADE FOR THE CURIOUS <span class=\"footer-star\">✳</span>",
     footerRight: "TAKE YOUR TIME. SPACE DOES.",
+    sourcesLabel: "SOURCES:",
     constellation: "CONSTELLATION",
     zodiacSign: "ZODIAC SIGN",
     starMap: "CONSTELLATION SKETCH · NOT A STAR CHART"
   }
 };
 
+// Keep this tuple order in sync with selectPlanet: name, type, description,
+// average solar distance, orbital period, known moons, and position.
 const planetFacts = {
   uk: {
     sun: ["Сонце", "ЗОРЯ", "Зоря в центрі нашої системи. Її тяжіння утримує планети на орбітах, а світло долітає до Землі приблизно за вісім хвилин.", "—", "—", "—", "У ЦЕНТРІ ВСЬОГО"],
@@ -153,6 +158,8 @@ const planetFacts = {
   }
 };
 
+// These are tropical zodiac date ranges; they do not mark the Sun's current
+// position against the named constellation.
 const zodiacSigns = [
   { symbol: "♈", dates: ["21 березня – 19 квітня", "Mar 21 – Apr 19"], names: ["Овен", "Aries"], constellations: ["Овен", "Aries"], facts: ["Овен — невелике сузір’я Північної півкулі. Найяскравіша його зоря, Гамаль, є помаранчевим гігантом.", "Aries is a small northern constellation. Its brightest star, Hamal, is an orange giant."] },
   { symbol: "♉", dates: ["20 квітня – 20 травня", "Apr 20 – May 20"], names: ["Телець", "Taurus"], constellations: ["Телець", "Taurus"], facts: ["У Тельці сяють зоряне скупчення Плеяди та яскравий червонуватий Альдебаран.", "Taurus is home to the Pleiades star cluster and bright orange Aldebaran."] },
@@ -168,19 +175,21 @@ const zodiacSigns = [
   { symbol: "♓", dates: ["19 лютого – 20 березня", "Feb 19 – Mar 20"], names: ["Риби", "Pisces"], constellations: ["Риби", "Pisces"], facts: ["Риби — велике сузір’я з тьмяними зорями. Весняне рівнодення зараз розташоване в його межах.", "Pisces is a large constellation of faint stars. The March equinox currently lies within its boundaries."] }
 ];
 
+// Small, hand-drawn asterisms: normalized SVG points plus the line segments
+// that make each pattern recognizable. These are illustrations, not star charts.
 const starPatterns = [
-  [[8, 24], [29, 13], [50, 23], [72, 12], [89, 29]],
-  [[9, 45], [27, 24], [48, 34], [70, 18], [87, 30], [73, 52]],
-  [[12, 16], [36, 24], [57, 14], [81, 26], [72, 52], [49, 45], [30, 65]],
-  [[17, 16], [38, 29], [61, 20], [80, 38], [60, 58], [37, 51]],
-  [[12, 45], [34, 24], [58, 18], [78, 35], [68, 61], [43, 69], [22, 57]],
-  [[14, 53], [30, 31], [46, 16], [63, 26], [82, 19], [73, 47], [53, 61]],
-  [[17, 25], [43, 18], [67, 29], [84, 48], [61, 59], [38, 51]],
-  [[12, 49], [30, 33], [48, 43], [58, 19], [74, 30], [85, 15], [72, 58]],
-  [[15, 56], [35, 38], [50, 22], [63, 44], [82, 51], [68, 67]],
-  [[15, 24], [35, 39], [56, 20], [75, 38], [84, 61], [56, 67], [36, 56]],
-  [[13, 30], [34, 22], [57, 35], [79, 19], [73, 51], [46, 61], [24, 53]],
-  [[11, 45], [31, 25], [49, 36], [70, 21], [87, 43], [69, 63], [44, 58]]
+  { stars: [[12, 29], [36, 23], [61, 40], [84, 33]], lines: [[0, 1], [1, 2], [2, 3]] }, // Aries
+  { stars: [[16, 29], [38, 49], [63, 56], [78, 37], [89, 20], [23, 24], [29, 19], [34, 24]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [5, 6], [6, 7]] }, // Taurus
+  { stars: [[24, 20], [46, 39], [27, 60], [69, 20], [48, 39], [72, 61]], lines: [[0, 1], [1, 2], [3, 4], [4, 5], [1, 4]] }, // Gemini
+  { stars: [[20, 20], [42, 33], [62, 18], [77, 42], [58, 60], [34, 54]], lines: [[0, 1], [1, 2], [1, 3], [3, 4], [1, 5]] }, // Cancer
+  { stars: [[14, 54], [30, 39], [43, 24], [54, 15], [61, 31], [47, 42], [63, 54], [81, 47], [74, 67]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2], [5, 6], [6, 7], [7, 8]] }, // Leo
+  { stars: [[14, 52], [35, 35], [52, 48], [63, 26], [78, 18], [84, 49], [63, 66]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [2, 6]] }, // Virgo
+  { stars: [[22, 28], [44, 18], [66, 27], [78, 51], [57, 64], [34, 57]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]] }, // Libra
+  { stars: [[17, 63], [32, 46], [46, 25], [60, 17], [69, 36], [79, 54], [62, 63], [46, 56], [35, 65]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]] }, // Scorpius
+  { stars: [[20, 34], [34, 47], [52, 39], [68, 52], [81, 38], [68, 24], [49, 27], [35, 20]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 2], [6, 7]] }, // Sagittarius
+  { stars: [[22, 22], [48, 17], [70, 30], [81, 54], [60, 68], [36, 62]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]] }, // Capricornus
+  { stars: [[14, 31], [31, 23], [45, 37], [62, 28], [78, 38], [67, 55], [47, 60], [28, 52]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]] }, // Aquarius
+  { stars: [[15, 24], [35, 39], [56, 20], [75, 38], [84, 61], [56, 67], [35, 55], [18, 68]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 1]] } // Pisces
 ];
 
 const planetIds = planets.map(({ id }) => id);
@@ -238,16 +247,19 @@ function selectPlanet(id) {
 }
 
 function drawConstellation(index) {
-  const points = starPatterns[index];
-  const lines = points.slice(1).map((point, pointIndex) => {
-    const previous = points[pointIndex];
-    return `<line x1="${previous[0]}" y1="${previous[1]}" x2="${point[0]}" y2="${point[1]}"></line>`;
+  const { stars: points, lines: segments } = starPatterns[index];
+  const lines = segments.map(([from, to]) => {
+    const [x1, y1] = points[from];
+    const [x2, y2] = points[to];
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"></line>`;
   }).join("");
   const stars = points.map(([x, y], starIndex) => `<circle cx="${x}" cy="${y}" r="${starIndex === 0 ? 2 : 1.5}"></circle>`).join("");
   return `<svg viewBox="0 0 100 80" aria-hidden="true">${lines}${stars}</svg>`;
 }
 
 function renderZodiac() {
+  // Rebuild the small list and detail card together so locale changes keep the
+  // selected sign in sync without maintaining a second copy of rendered state.
   zodiacGrid.innerHTML = zodiacSigns.map((sign, index) => `
     <button class="zodiac-tile${index === activeZodiacIndex ? " is-active" : ""}" type="button" data-zodiac="${index}" aria-pressed="${index === activeZodiacIndex}">
       <span class="zodiac-symbol" aria-hidden="true">${sign.symbol}\uFE0E</span>
@@ -298,6 +310,8 @@ function setLocale(nextLocale) {
     button.setAttribute("aria-pressed", String(selected));
   });
 
+  // Re-render the active planet and sign in the new language without losing
+  // the visitor's place in either part of the guide.
   selectPlanet(planetIds[activeIndex]);
   renderZodiac();
   motionToggle.querySelector("span:last-child").textContent = interfaceText[locale][paused ? "resumeOrbits" : "pauseOrbits"];

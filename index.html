@@ -34,6 +34,7 @@
           <h1 id="page-title"><span data-i18n="heroLine1">Трохи космосу</span><br><span data-i18n="heroLine2">для <em>мандрів.</em></span></h1>
           <p class="intro-copy" data-i18n="intro">Вісім планет, одна важлива зоря і безліч простору між ними. Обери світ і познайомся ближче.</p>
 
+          <!-- Keep a useful default planet in the markup for no-script and first paint. -->
           <section class="planet-card" aria-live="polite" aria-atomic="true">
             <div class="card-topline">
               <span id="planet-category" class="planet-category">ЗОРЯ</span>
@@ -107,6 +108,7 @@
           </div>
           <p class="zodiac-intro" data-i18n="zodiacIntro">Дванадцять знайомих знаків і далекі зоряні візерунки, з якими вони пов’язані. Обери знак, щоб побачити його сузір’я.</p>
         </div>
+        <!-- Both the sign list and chart are rendered from the same data in app.js. -->
         <div class="zodiac-layout">
           <nav id="zodiac-grid" class="zodiac-grid" aria-label="Знаки зодіаку" data-i18n-aria="zodiacSigns"></nav>
           <article id="constellation-card" class="constellation-card" aria-live="polite" aria-atomic="true"></article>
@@ -116,6 +118,12 @@
 
       <footer class="page-footer">
         <span data-i18n="footerLeft">ДЛЯ ДОПИТЛИВИХ <span class="footer-star">✳</span></span>
+        <span class="footer-sources">
+          <span data-i18n="sourcesLabel">ДЖЕРЕЛА:</span>
+          <a href="https://science.nasa.gov/solar-system/planets/" target="_blank" rel="noreferrer">NASA</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.iau.org/public/themes/constellations/" target="_blank" rel="noreferrer">IAU</a>
+        </span>
         <span data-i18n="footerRight">НЕ КВАПСЯ. КОСМОС НЕ КВАПИТЬСЯ.</span>
       </footer>
     </div>

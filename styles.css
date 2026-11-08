@@ -89,6 +89,7 @@ h1 em { color: var(--accent); font-weight: 500; }
 .solar-system { position: absolute; width: min(91%, 600px); aspect-ratio: 1; left: 50%; top: 49%; transform: translate(-50%, -50%); }
 .sun { position: absolute; z-index: 3; width: 36px; height: 36px; border: 0; border-radius: 50%; padding: 0; left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: pointer; background: radial-gradient(circle at 35% 32%, #fff4bf 0, #ffd977 22%, #ffad4c 58%, #b85329 100%); box-shadow: 0 0 17px 5px rgba(255, 177, 80, .35), 0 0 55px 13px rgba(255, 154, 66, .18); }
 .sun span { position: absolute; inset: -8px; border: 1px solid rgba(255, 209, 131, .24); border-radius: 50%; }
+/* Orbit sizes show the order of the planets, not their true relative distances. */
 .orbit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 1; border: 1px solid rgba(194, 203, 227, .13); border-radius: 50%; }
 .orbit-mercury { width: 15%; }.orbit-venus { width: 23%; }.orbit-earth { width: 31%; }.orbit-mars { width: 40%; }.orbit-jupiter { width: 55%; }.orbit-saturn { width: 68%; }.orbit-uranus { width: 81%; }.orbit-neptune { width: 96%; }
 .orbit-track { position: absolute; inset: -1px; border-radius: 50%; animation: revolve var(--duration, 18s) linear infinite; }
@@ -107,7 +108,11 @@ h1 em { color: var(--accent); font-weight: 500; }
 .motion-icon { display: grid; place-items: center; width: 17px; height: 17px; border: 1px solid var(--line); border-radius: 50%; font-size: 8px; color: var(--accent); }
 .page-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 17px 0 22px; color: #5f6472; font-size: 7px; }
 .footer-star { color: var(--accent); margin: 0 5px; }
+.footer-sources { display: inline-flex; align-items: center; gap: 7px; }
+.footer-sources a { color: #9da1ad; text-decoration: underline; text-decoration-color: rgba(157, 161, 173, .35); text-underline-offset: 3px; }
+.footer-sources a:hover { color: var(--accent); }
 
+/* Sign cards stay compact; the selected constellation gets the larger reading pane. */
 .zodiac-section { padding: 20px 0 60px; }
 .zodiac-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 27px; }
 .zodiac-heading .eyebrow { margin-bottom: 12px; }
@@ -192,6 +197,7 @@ h1 em { color: var(--accent); font-weight: 500; }
   .zodiac-tile-copy strong { font-size: 13px; }
   .zodiac-tile-copy small { font-size: 7px; }
   .zodiac-heading h2 { font-size: 39px; }
+  .page-footer { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
