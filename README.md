@@ -1,4 +1,4 @@
-# 🪐 Tiny Orbit — Field Guide to Our Solar System & Night Sky
+# Tiny Orbit — Field Guide to Our Solar System & Night Sky
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript ES6">
@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#-overview)
 - [Key Features](#-key-features)
@@ -22,7 +22,7 @@
 
 ---
 
-## 📌 Overview
+## Overview
 
 **Tiny Orbit** is an atmospheric, interactive web application designed as an educational field guide to our Solar System and zodiac constellations.
 
@@ -34,24 +34,24 @@ Its modular architecture ensures clean code separation, maintainability, and lig
 
 ---
 
-## 🔥 Key Features
+## Key Features
 
 
-### 🛸 1. Interactive Solar System Explorer
+### 1.Interactive Solar System Explorer
 
 - **Dynamic Planet Orbits:** CSS keyframe animations simulate the orbital motion of planets around the Sun.
 - **Enlarged Hitboxes:** Transparent `::before` pseudo-elements extend the clickable areas of small, moving planets for easier interaction.
 - **Astronomical Fact Cards:** Displays planetary information, including categories, orbital periods, distances from the Sun, moon counts, colors, and astronomical symbols.
 - **Global Motion Controller:** A dedicated pause/play button (`Ⅱ / ▶`) controls all planetary orbital animations simultaneously.
 
-### 🌐 2. Ukrainian & English Localization
+### 2.Ukrainian & English Localization
 
 - Instant language switching without page reloads.
 - Dynamically updates static interface elements and astronomical content.
 - Synchronizes accessibility attributes such as `aria-label` and `aria-pressed`.
 - Updates planetary navigation, zodiac cards, and other interface components.
 
-### 🎨 3. UI/UX & Accessibility
+### 3.UI/UX & Accessibility
 
 - **Cosmic Visual Design:** Deep dark backgrounds with layered radial gradients and ambient starfield effects.
 - **Typography:** Elegant font pairing using Playfair Display, DM Sans, and DM Mono.
@@ -61,7 +61,7 @@ Its modular architecture ensures clean code separation, maintainability, and lig
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Technology | Role / Usage |
 |:---|:---|
@@ -74,7 +74,7 @@ Its modular architecture ensures clean code separation, maintainability, and lig
 
 ---
 
-## 📁 Project Architecture
+## Project Architecture
 
 ```text
 tiny-orbit/
@@ -115,7 +115,7 @@ The project follows a modular JavaScript architecture based on native ES Modules
 
 ---
 
-## 🚀 Installation & Setup
+## Installation & Setup
 
 Because Tiny Orbit uses native JavaScript ES Modules (`import` / `export`), it must be served through a local HTTP server rather than opened directly using the `file://` protocol.
 
@@ -131,7 +131,7 @@ Because Tiny Orbit uses native JavaScript ES Modules (`import` / `export`), it m
 git clone https://github.com/Liubomyr2006/tiny-orbit.git
 ```
 
-### Step 2. Navigate to the Project Directory
+### Step 2.Navigate to the Project Directory
 
 ```bash
 cd tiny-orbit
@@ -174,7 +174,7 @@ Open the local URL displayed in your terminal.
 
 ---
 
-## 🧩 Core Modules Breakdown
+## Core Modules Breakdown
 
 ### `modules/`
 
