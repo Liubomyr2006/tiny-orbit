@@ -36,8 +36,6 @@ Its modular architecture ensures clean code separation, maintainability, and lig
 
 ## 🔥 Key Features
 
-<img width="1496" height="880" alt="зображення" src="https://github.com/user-attachments/assets/c2405b3c-7397-4d5e-879a-930e66e4f3a4" />
-
 
 ### 🛸 1. Interactive Solar System Explorer
 
