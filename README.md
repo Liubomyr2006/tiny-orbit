@@ -6,53 +6,70 @@
   <img src="https://img.shields.io/badge/CSS3-Modern%20Custom%20Props-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Vanilla)-lightgrey?style=for-the-badge" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Localization-Ukrainian%20%7C%20English-success?style=for-the-badge" alt="Localization">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License">
 </p>
 
 ---
 
-## 📌 Project Overview
+## 📋 Table of Contents
 
-**Tiny Orbit** is an atmospheric, interactive web guide to our Solar System and zodiac constellations. The project combines a dark cosmic aesthetic with elegant typography, smooth orbital animations, and real-time interactive star maps.
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Tech Stack](#-tech-stack)
+- [Project Architecture](#-project-architecture)
+- [Installation & Setup](#-installation--setup)
+- [Core Modules Breakdown](#-core-modules-breakdown)
 
-Built from scratch without heavy frameworks or third-party libraries, Tiny Orbit uses **Vanilla JS (ES6 Modules)**, **HTML5**, and **CSS3**. Its modular architecture ensures fast load times, high performance, and clean, readable code.
+---
+
+## 📌 Overview
+
+**Tiny Orbit** is an atmospheric, interactive web application designed as an educational field guide to our Solar System and zodiac constellations.
+
+It combines a dark space-inspired interface with elegant typography, animated planetary orbits, interactive astronomical information, and dynamically rendered SVG constellation diagrams.
+
+Built entirely from scratch without heavy frameworks or external npm dependencies, Tiny Orbit uses **Vanilla JavaScript (ES6+ Modules)**, **HTML5**, and **CSS3**.
+
+Its modular architecture ensures clean code separation, maintainability, and lightweight performance.
 
 ---
 
 ## 🔥 Key Features
 
-### 🛸 1. Interactive Solar System
-* **Dynamic Planet Orbits:** Custom CSS keyframe orbital periods simulating relative planetary revolution around the Sun.
-* **Enlarged Hitboxes:** Transparent `::before` pseudo-elements (28px) extend click targets for moving celestial bodies, preventing missed clicks.
-* **Astronomical Fact Cards:** Displays detailed planetary data including category, orbital period, distance from the Sun, moon counts, custom planet coloring, and astrological symbols.
-* **Global Motion Controller:** Instant toggle button (`Ⅱ / ▶`) to pause or resume all orbital motion system-wide.
+### 🛸 1. Interactive Solar System Explorer
 
-### ♈ 2. Zodiac & Constellation Explorer
-* **12 Zodiac Signs:** Complete coverage of tropical zodiac signs with their associated date ranges.
-* **Real-time Vector Rendering:** Constellations are rendered dynamically using SVG based on precise star coordinates and line connections (`starPatterns`).
-* **Astronomical Insights:** Describes key stars (e.g., Aldebaran, Regulus, Hamal, Shaula) and deep-sky objects (Pleiades, Beehive Cluster).
-* **Educational Context:** Explains the scientific distinction between astrological signs and real astronomical constellation boundaries, including axial precession and Ophiuchus.
+- **Dynamic Planet Orbits:** CSS keyframe animations simulate the orbital motion of planets around the Sun.
+- **Enlarged Hitboxes:** Transparent `::before` pseudo-elements extend the clickable areas of small, moving planets for easier interaction.
+- **Astronomical Fact Cards:** Displays planetary information, including categories, orbital periods, distances from the Sun, moon counts, colors, and astronomical symbols.
+- **Global Motion Controller:** A dedicated pause/play button (`Ⅱ / ▶`) controls all planetary orbital animations simultaneously.
 
-### 🌐 3. Full Real-Time Localization (UA / EN)
-* On-the-fly language switching without page reloads.
-* Synchronized accessibility attributes (`aria-label`, `aria-pressed`).
-* Automatic localization of static interface elements, planet facts, lower navigation tabs, and zodiac cards.
+### 🌐 2. Ukrainian & English Localization
 
-### 🎨 4. UI/UX Design & Accessibility
-* **Cosmic Visual Style:** Deep dark radial background layered with an ambient starfield.
-* **Typography:** Elegant font pairings of `Playfair Display` (serif headers), `DM Sans` (body text), and `DM Mono` (labels and data indices).
-* **Responsive Layout:** Fluid layout optimized for screens ranging from mobile displays (320px) to 4K monitors.
-* **Reduced Motion Support:** Built-in `prefers-reduced-motion` CSS rules to respect accessibility settings.
+- Instant language switching without page reloads.
+- Dynamically updates static interface elements and astronomical content.
+- Synchronizes accessibility attributes such as `aria-label` and `aria-pressed`.
+- Updates planetary navigation, zodiac cards, and other interface components.
+
+### 🎨 3. UI/UX & Accessibility
+
+- **Cosmic Visual Design:** Deep dark backgrounds with layered radial gradients and ambient starfield effects.
+- **Typography:** Elegant font pairing using Playfair Display, DM Sans, and DM Mono.
+- **Responsive Layout:** Designed for different screen sizes, from 320px mobile displays to large desktop and 4K monitors.
+- **Reduced Motion Support:** Respects system accessibility preferences through `prefers-reduced-motion`.
+- **Semantic HTML:** Uses accessible HTML structures and ARIA attributes.
 
 ---
 
 ## 🛠 Tech Stack
 
 | Technology | Role / Usage |
-| :--- | :--- |
-| **HTML5** | Semantic markup and ARIA accessibility attributes (`aria-live`, `aria-pressed`, `aria-label`). |
-| **CSS3** | Flexbox, CSS Grid, Custom Properties (`--planet-color`, `--accent`), keyframe animations, SVG styling. |
-| **JavaScript (ES6+)** | Native ES Modules, DOM manipulation, event delegation, and dynamic template rendering. |
-| **SVG** | Real-time vector rendering of constellation star sketches. |
+|:---|:---|
+| **HTML5** | Semantic structure, accessibility, and ARIA attributes. |
+| **CSS3** | Flexbox, CSS Grid, custom properties, keyframe animations, and responsive styling. |
+| **JavaScript (ES6+)** | Native ES Modules, DOM manipulation, event handling, and dynamic rendering. |
+| **SVG** | Dynamic vector rendering of constellation diagrams. |
+
+**Dependencies:** Zero external JavaScript dependencies. Built with native browser technologies.
 
 ---
 
@@ -60,19 +77,134 @@ Built from scratch without heavy frameworks or third-party libraries, Tiny Orbit
 
 ```text
 tiny-orbit/
-├── index.html                  # Main application structure and base layout
-├── styles.css                  # Global styles, layout grid, animations, and responsive breakpoints
+│
+├── index.html
+├── styles.css
+│
 └── js/
-    ├── app.js                  # Main application entry point and module bootstrapper
-    ├── modules/                # Core functional modules
-    │   ├── animations.js       # Global orbit motion control (Pause/Play)
-    │   ├── language.js         # Localization controller (UK/EN switching)
-    │   ├── planetExplorer.js   # Planet selection logic, card updates, and tab syncing
-    │   └── zodiacExplorer.js   # Zodiac selection and SVG constellation rendering
-    ├── data/                   # Data structures and content
-    │   ├── planetFacts.js      # Bilingual planetary descriptions and stats
-    │   ├── planets.js          # Planet IDs, symbols, numbers, and hex colors
-    │   ├── translations.js     # Static UI string localizations
-    │   └── zodiacSigns.js      # Zodiac data, dates, facts, and star pattern coordinates
+    │
+    ├── app.js
+    │
+    ├── modules/
+    │   ├── animations.js
+    │   ├── language.js
+    │   ├── planetExplorer.js
+    │   └── zodiacExplorer.js
+    │
+    ├── data/
+    │   ├── planetFacts.js
+    │   ├── planets.js
+    │   ├── translations.js
+    │   └── zodiacSigns.js
+    │
     └── utils/
-        └── dom.js              # DOM selection utility helpers ($,$$)
+        └── dom.js
+```
+
+### Architecture Overview
+
+The project follows a modular JavaScript architecture based on native ES Modules.
+
+- **`app.js`** — Main application entry point responsible for initializing and connecting application modules.
+- **`modules/`** — Contains the application's core functionality and interaction logic.
+- **`data/`** — Stores planetary information, zodiac data, star coordinates, and localization strings.
+- **`utils/`** — Provides reusable helper functions for DOM manipulation.
+- **`index.html`** — Main application structure.
+- **`styles.css`** — Global styling, animations, responsive layouts, and visual effects.
+
+---
+
+## 🚀 Installation & Setup
+
+Because Tiny Orbit uses native JavaScript ES Modules (`import` / `export`), it must be served through a local HTTP server rather than opened directly using the `file://` protocol.
+
+### Prerequisites
+
+- [Git](https://git-scm.com/)
+- A modern web browser
+- Python 3, Node.js, or VS Code with the Live Server extension (for local development)
+
+### Step 1. Clone the Repository
+
+```bash
+git clone https://github.com/Liubomyr2006/tiny-orbit.git
+```
+
+### Step 2. Navigate to the Project Directory
+
+```bash
+cd tiny-orbit
+```
+
+### Step 3. Start a Local Development Server
+
+Choose one of the following methods.
+
+**Method A — VS Code Live Server (Recommended)**
+
+1. Open the project folder in Visual Studio Code.
+2. Install the Live Server extension.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
+
+**Method B — Python HTTP Server**
+
+If Python is installed, execute:
+
+```bash
+python -m http.server 8000
+```
+
+Then open:
+
+```text
+http://localhost:8000
+```
+
+**Method C — Node.js**
+
+If Node.js is installed, execute:
+
+```bash
+npx serve .
+```
+
+Open the local URL displayed in your terminal.
+
+---
+
+## 🧩 Core Modules Breakdown
+
+### `modules/`
+
+| Module | Responsibility |
+|:---|:---|
+| `animations.js` | Controls global planetary orbital animations, including pause and resume functionality. |
+| `language.js` | Handles Ukrainian/English localization and updates translated interface elements. |
+| `planetExplorer.js` | Manages planet selection, astronomical fact cards, planet colors, and navigation synchronization. |
+| `zodiacExplorer.js` | Handles zodiac selection, constellation rendering, and astronomical information cards. |
+
+### `data/`
+
+| File | Responsibility |
+|:---|:---|
+| `planetFacts.js` | Contains bilingual planetary descriptions and astronomical statistics. |
+| `planets.js` | Defines planet IDs, symbols, numbering, and colors. |
+| `translations.js` | Stores Ukrainian and English interface translations. |
+| `zodiacSigns.js` | Contains zodiac information, date ranges, astronomical facts, and constellation star patterns. |
+
+### `utils/`
+
+| File | Responsibility |
+|:---|:---|
+| `dom.js` | Provides reusable DOM selection helpers, including `$` and `$$`. |
+
+### Module Interaction
+
+- `app.js` initializes the application and connects the individual modules.
+- `planetExplorer.js` updates the selected planet and its associated information.
+- `zodiacExplorer.js` dynamically generates constellation diagrams using SVG.
+- `language.js` updates translated content and synchronizes the active interface.
+- `animations.js` manages the global orbital motion state.
+
+---
