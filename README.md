@@ -23,7 +23,6 @@ Built from scratch without heavy frameworks or third-party libraries, Tiny Orbit
 ### 🛸 1. Interactive Solar System
 * **Dynamic Planet Orbits:** Custom CSS keyframe orbital periods simulating relative planetary revolution around the Sun.
 * **Enlarged Hitboxes:** Transparent `::before` pseudo-elements (28px) extend click targets for moving celestial bodies, preventing missed clicks.
-* **Smart Hover Pause:** Hovering over any planet automatically freezes its orbit for precise and comfortable selection.
 * **Astronomical Fact Cards:** Displays detailed planetary data including category, orbital period, distance from the Sun, moon counts, custom planet coloring, and astrological symbols.
 * **Global Motion Controller:** Instant toggle button (`Ⅱ / ▶`) to pause or resume all orbital motion system-wide.
 
